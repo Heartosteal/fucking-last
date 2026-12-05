@@ -543,11 +543,11 @@ class FloatingOverlayService : Service() {
                 val targetY = (startY + (blockCenterY - (startY - initialLiftY)) / dragScale).coerceIn(40f, screenHeight - 60f)
 
                 var handle = service.beginServoDrag(startX, startY, targetX, targetY, settleHoldMs = 75L)
-                if (handle == null) {
-                    setUiStatus("자동 드래그 제스처가 취소되었습니다.", "드래그취소", "#FF8A80")
-                    lockedPlan = null
-                    return
-                }
+                    ?: run {
+                        setUiStatus("자동 드래그 제스처가 취소되었습니다.", "드래그취소", "#FF8A80")
+                        lockedPlan = null
+                        return
+                    }
 
                 var alignedAndDropped = false
                 // 최대 4회 연속 실시간 피드백 추적 (~95ms 간격)
